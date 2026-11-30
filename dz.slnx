@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="dz/dz.csproj" />
+  <Project Path="MiddlewareHomework/MiddlewareHomework.csproj" />
 </Solution>
