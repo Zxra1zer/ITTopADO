@@ -1,0 +1,9 @@
+﻿Application:
+  Name: ITTopADO YAML
+  Version: 2.0.0
+  MaxItems: 50
+
+Features:
+  EnableLogging: true
+  EnableCaching: false
+  EnableNotifications: true
