@@ -1,0 +1,45 @@
+@model IEnumerable<ArticleDto>
+@{
+    ViewData["Title"] = "Список статей";
+}
+
+<section class="page-head">
+    <h1>Список статей</h1>
+    <a asp-controller="Articles" asp-action="Create" class="btn btn-primary">Создать статью</a>
+</section>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <p>Статей пока нет. Добавьте первую статью, чтобы заполнить каталог.</p>
+    </div>
+}
+else
+{
+    <div class="articles-grid">
+        @foreach (var article in Model)
+        {
+            <article class="article-card">
+                <div class="article-card-body">
+                    <h2 class="article-title">
+                        <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id">@article.Title</a>
+                    </h2>
+                    <div class="article-meta">
+                        <span>@article.Author</span>
+                        <span>·</span>
+                        <time>@article.CreatedAt.ToString("dd.MM.yyyy HH:mm")</time>
+                    </div>
+                    <p class="article-excerpt">@article.Content</p>
+                </div>
+                <div class="article-actions">
+                    <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id" class="btn btn-secondary">Читать</a>
+                    <a asp-controller="Articles" asp-action="Edit" asp-route-id="@article.Id" class="btn btn-secondary">Изменить</a>
+                    <form asp-controller="Articles" asp-action="Delete" asp-route-id="@article.Id" method="post" class="inline-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Статьи</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a asp-controller="Articles" asp-action="Index" class="brand">Каталог статей</a>
+            <nav class="nav-links">
+                <a asp-controller="Articles" asp-action="Index" class="nav-link">Все статьи</a>
+                <a href="/api/articles" class="nav-link">REST API</a>
+                <a asp-controller="Articles" asp-action="Create" class="btn btn-primary">+ Новая статья</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            ASP.NET Core MVC · HybridCache · Output Cache
+        </div>
+    </footer>
+</body>
+</html>

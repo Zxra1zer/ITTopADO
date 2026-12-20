@@ -1,0 +1,31 @@
+@model ArticleDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="detail-card">
+    <div class="detail-header">
+        <h1>@Model.Title</h1>
+        <div class="article-meta">
+            <span>Автор: <strong>@Model.Author</strong></span>
+            <span>·</span>
+            <span>Создано: @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <span>·</span>
+                <span>Обновлено: @Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+            }
+        </div>
+    </div>
+
+    <div class="detail-content">@Model.Content</div>
+
+    <div class="article-actions">
+        <a asp-controller="Articles" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактировать</a>
+        <form asp-controller="Articles" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="inline-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+        <a asp-controller="Articles" asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</article>
