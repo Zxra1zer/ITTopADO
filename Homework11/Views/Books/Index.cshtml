@@ -1,0 +1,21 @@
+@model Homework11.Models.BookViewModel
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.Title</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <main class="container">
+        <article class="book-card">
+            <span class="badge">@Model.Genre</span>
+            <h1>@Model.Title</h1>
+            <p class="meta"><strong>Автор:</strong> @Model.Author</p>
+            <p class="meta"><strong>Год издания:</strong> @Model.Year</p>
+            <p class="description">@Model.Description</p>
+        </article>
+    </main>
+</body>
+</html>

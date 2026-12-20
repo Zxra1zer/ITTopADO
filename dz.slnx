@@ -7,5 +7,6 @@
   <Project Path="Homework8/Homework8.csproj" />
   <Project Path="Homework9/Homework9.csproj" />
   <Project Path="Homework10/Homework10.csproj" />
+  <Project Path="Homework11/Homework11.csproj" />
   <Project Path="MiddlewareHomework/MiddlewareHomework.csproj" />
 </Solution>
