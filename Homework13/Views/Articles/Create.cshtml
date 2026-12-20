@@ -1,0 +1,50 @@
+@model CreateArticleDto
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Новая статья</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a asp-controller="Articles" asp-action="Index" class="brand">Статьи</a>
+            <nav>
+                <a asp-controller="Articles" asp-action="Index">Список</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Создание статьи</h1>
+        <form asp-controller="Articles" asp-action="Create" method="post" class="card form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Title">Заголовок</label>
+                <input asp-for="Title" />
+                <span asp-validation-for="Title" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Author">Автор</label>
+                <input asp-for="Author" />
+                <span asp-validation-for="Author" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Content">Текст статьи</label>
+                <textarea asp-for="Content" rows="6"></textarea>
+                <span asp-validation-for="Content" class="field-error"></span>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">Создать</button>
+                <a asp-controller="Articles" asp-action="Index" class="btn">Отмена</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

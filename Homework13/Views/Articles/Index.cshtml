@@ -1,0 +1,51 @@
+@model IEnumerable<ArticleDto>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Статьи</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a asp-controller="Articles" asp-action="Index" class="brand">Статьи</a>
+            <nav>
+                <a asp-controller="Articles" asp-action="Index">Список</a>
+                <a asp-controller="Articles" asp-action="Create" class="btn btn-primary">Новая статья</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Список статей</h1>
+        @if (!Model.Any())
+        {
+            <p class="muted">Статей пока нет.</p>
+        }
+        else
+        {
+            <div class="article-list">
+                @foreach (var article in Model)
+                {
+                    <article class="card">
+                        <h2>
+                            <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id">@article.Title</a>
+                        </h2>
+                        <p class="meta">Автор: @article.Author | Создано: @article.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+                        <p>@article.Content</p>
+                        <div class="actions">
+                            <a asp-controller="Articles" asp-action="Details" asp-route-id="@article.Id" class="btn">Открыть</a>
+                            <a asp-controller="Articles" asp-action="Edit" asp-route-id="@article.Id" class="btn">Редактировать</a>
+                            <form asp-controller="Articles" asp-action="Delete" asp-route-id="@article.Id" method="post" class="inline-form">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-danger">Удалить</button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </main>
+</body>
+</html>

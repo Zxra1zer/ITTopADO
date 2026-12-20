@@ -1,0 +1,38 @@
+@model ArticleDto
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.Title</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a asp-controller="Articles" asp-action="Index" class="brand">Статьи</a>
+            <nav>
+                <a asp-controller="Articles" asp-action="Index">Список</a>
+                <a asp-controller="Articles" asp-action="Create" class="btn btn-primary">Новая статья</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        <article class="card">
+            <h1>@Model.Title</h1>
+            <p class="meta">
+                Автор: @Model.Author | Создано: @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                @if (Model.UpdatedAt.HasValue)
+                {
+                    <span> | Обновлено: @Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                }
+            </p>
+            <div class="content">@Model.Content</div>
+            <div class="actions">
+                <a asp-controller="Articles" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редактировать</a>
+                <a asp-controller="Articles" asp-action="Index" class="btn">Назад к списку</a>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

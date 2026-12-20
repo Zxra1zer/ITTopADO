@@ -1,0 +1,37 @@
+@Homework13_HostAddress = http://localhost:5097
+
+GET {{Homework13_HostAddress}}/api/articles
+
+###
+
+GET {{Homework13_HostAddress}}/api/articles/1
+
+###
+
+POST {{Homework13_HostAddress}}/api/articles
+Content-Type: application/json
+
+{
+  "title": "Новая статья через REST API",
+  "content": "Текст статьи, созданной через REST-контроллер.",
+  "author": "Алексей"
+}
+
+###
+
+PUT {{Homework13_HostAddress}}/api/articles/1
+Content-Type: application/json
+
+{
+  "title": "Введение в ASP.NET Core (обновлено)",
+  "content": "Обновлённый текст статьи.",
+  "author": "Иван Петров"
+}
+
+###
+
+DELETE {{Homework13_HostAddress}}/api/articles/4
+
+###
+
+GET {{Homework13_HostAddress}}/Articles/Index
