@@ -1,0 +1,47 @@
+@Homework10_HostAddress = http://localhost:5094
+
+GET {{Homework10_HostAddress}}/distributed/books
+
+###
+
+GET {{Homework10_HostAddress}}/distributed/books/1
+
+###
+
+DELETE {{Homework10_HostAddress}}/distributed/books/1/cache
+
+###
+
+GET {{Homework10_HostAddress}}/books
+
+###
+
+GET {{Homework10_HostAddress}}/books/1
+
+###
+
+POST {{Homework10_HostAddress}}/books
+Content-Type: application/json
+
+{
+  "title": "Программирование на C#",
+  "author": "Эндрю Троелсен",
+  "year": 2022,
+  "price": 3100
+}
+
+###
+
+PUT {{Homework10_HostAddress}}/books/1
+Content-Type: application/json
+
+{
+  "title": "CLR via C# (4-е издание)",
+  "author": "Джеффри Рихтер",
+  "year": 2013,
+  "price": 2690
+}
+
+###
+
+DELETE {{Homework10_HostAddress}}/books/6
